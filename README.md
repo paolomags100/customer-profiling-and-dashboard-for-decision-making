@@ -2,6 +2,8 @@
 https://github.com/user-attachments/assets/bb6994c5-049a-439b-9a0c-234b74da3480
 
 ## 📌 About This Project
+*🔒 PRIVACY NOTICE: All customer names have been replaced with synthetic names to protect business confidentiality. Financial figures and analytical findings are retained.*
+
 An applied Data Science project using PromoCentral's actual business data to generate insights and support better business decisions.
 
 PromoCentral is a buy-and-sell company specializing in corporate gifts and promotional products.
@@ -337,7 +339,7 @@ There's Opportunity Found to Grow these customers
 
 I created an interactive Customer Intelligence dashboard meant for the Business Owner, Account Executives, and Finance team to support in their weekly operations.
 
-Dashboard Link: https://buy-and-sell-risk-profile-and-customer-segmentation-skp34r5hcg.streamlit.app/
+Dashboard Link: https://customer-profiling-and-dashboard-for-decision-making-hekszvgvx.streamlit.app/
 
 The tool aims to:
 
