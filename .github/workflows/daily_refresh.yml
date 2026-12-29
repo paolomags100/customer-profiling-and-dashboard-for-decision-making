@@ -6,7 +6,7 @@ on:
 
   schedule:
     # Daily at 6:00 AM Philippine time
-    - cron: "0 22 * * *"
+    - cron: "0 23 29 12 *"
 
 jobs:
   refresh:
