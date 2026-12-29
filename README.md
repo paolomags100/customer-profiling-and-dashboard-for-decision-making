@@ -119,7 +119,7 @@ Not all. Here's an example:
 
 I determined the framework should be based on actual available data combining **3 overarching key dimensions**:
 
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/c89e28af7027e588ad557053cf3f44ade1df2a9c/charts/customer_segment_framework.png)
+![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/customer_segment_framework.png)
 
 1. **🚩 Cash Flow Risk** - How much does the customer impact cashflow? Factoring in features like payment terms, overdue AR & payment ratio
    
@@ -153,13 +153,13 @@ I assigned a 50/50 weight to both, as they equally contribute to cash flow expos
 - Although only 13 customers are classified as High Risk, they account for ₱41.5M in total AR. **Proactive collection management is recommended to minimize cash flow exposure.**
 - 80 combined are Unsepcified payment terms and No Invoice, which needs to be specified properly to come up with the score
   
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/cf0ed65d2a82c6c9006b6c4ecae37cd86b00777e/charts/cashflow_risk_summary.png)
+![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/cashflow_risk_summary.png)
 
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/a14288cfc92bf5e5264b46986bae0d1892a8e6dc/charts/cashflow_risk_totalAR.png)
+![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/cashflow_risk_totalAR.png)
 
 **Random Sampling 10 Customers**
 
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/ef5fc9f26634aee0a3c20931fa0b071d5b4f46da/charts/cashflow_random_10.png)
+![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/cashflow_random_10.png)
 
 **Scoring Baselines**
 - **Payment Terms:** 30 days, as this is the most common specified payment term among customers.
@@ -203,15 +203,15 @@ I used the **Pareto Principle (80/20 rule)** as a reference, but applied busines
 Looking at the 2026 trend; it is obvious to see that the combined purchases of Whales & Dolphins easily make up atleast 70% of total sales in **most** months; especially during seasonalities of high orders.
 
 
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/6e0516686ea4f60040233cd2fc6a256742456d40/charts/revenue_segment.png)
+![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/revenue_segment.png)
 
 
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/a21784bb21afdd5c6141c7acc4991fc702211a36/charts/revenue_by_month_segment.png)
+![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/revenue_by_month_segment.png)
 
 
 **Sample -- Top 10 Customers by Revenue**
 
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/4ca60aa6c50b838c44beb18e93f9292d8f900710/charts/top_10_revenue.png)
+![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/top_10_revenue.png)
 
 ### 3. Purchasing Behaviour
 
@@ -223,7 +223,7 @@ Lastly, I grouped segments based on purchasing behaviour to capture repeat & fir
 
 **Results**
 
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/0d8e756f50e34c5d463536776123b7ba6953569b/charts/loyalty_scatter.png)
+![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/loyalty_scatter.png)
 
 **Opportunity to Grow These Types:**
 
@@ -236,7 +236,7 @@ There's Opportunity Found to Grow these customers
 **3. High Value First Timers** - make up 7% of total sales spread across 24 customers
 
 
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/0dcbd9a6c92cfa84f9f64982a064f5e434c30812/charts/loyalty_segment.png)
+![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/loyalty_segment.png)
 
 
 **Segmentation Methodology**:
@@ -286,30 +286,30 @@ There's Opportunity Found to Grow these customers
 **1. A few customers are tying up millions in cash, putting pressure on PC's ability to fund operations**
 - 25% of total AR (₱34.2M) remains unpaid, with ₱13M overdue. Some balances have been outstanding for up to 7 months, highlighting the need to prioritize collections.
 
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/5072b05075621e907927e8abea13ad0297007967/charts/2026_AR_table.png)
+![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/2026_AR_table.png)
 
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/1c854264610b79ad6c155b61827a57ad267e8cf0/charts/ar_2026.png)
+![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/ar_2026.png)
 
 - 7 month AR Exposure is concentrated among a few very high value customers (Whales + Dolphins)
   - Among 34 customers with overdue AR's - the top 15 accounts by overdue AR already account for 90% of Overdues (11.7M)
-    ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/5072b05075621e907927e8abea13ad0297007967/charts/overdue_ar_top15.png)
+    ![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/overdue_ar_top15.png)
 
   - Furthermore, among the top 15 accounts, most invoices (39) have aged within 1-60 days with a median age of 20 days. Immediate collection is required
-    ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/fd1c25fa19d1b999a4fdf58be7728c4372463de9/charts/overdue_ar_aging_top_15.png)
+    ![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/overdue_ar_aging_top_15.png)
 
 **2. 84 existing and first-time customers offer opportunities to grow sales in 2027.**
 - Out of 152 purchasing customers, 84 (55% of overall sales) represent opportunities for growth based on their purchasing behavior.
 - 60 fall under `Developing segments` (repeat purchasers but frequent enough to be established), accounting for **45 % of total untaxed sales**.
 - While 24 are considered `High-Value First-Time Buyers` (average order value > 150K), accounting for **7 % of total untaxed sales**.
 
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/fd1c25fa19d1b999a4fdf58be7728c4372463de9/charts/loyalty_scatter.png)
+![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/loyalty_scatter.png)
 
 **3. Most customers are healthy to cashflow, but a smaller group poses greater cash-flow risks.**
 - Most PC customers (53) fall under `Very Healthy` and `Healthy` segments (short payment terms and/or low to no overdue balances), presenting an opportunity to strengthen these existing relationships.
 
 - However, just 20 `Low` and `High Risk` customers account for **55.6% of total AR (₱74.4M)**, making their closer monitoring and management a greater immediate priority heading into 2027.
   
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/fd1c25fa19d1b999a4fdf58be7728c4372463de9/charts/cashflow_risk_summary.png)
+![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/cashflow_risk_summary.png)
 
 
 ## 💡 7. Recommendations
@@ -348,7 +348,7 @@ The tool aims to:
 3. **Monitor latest customer activity** by identifying active, lapsing, and inactive sellers, tracking active and soon-to-expire quotations, and highlighting overdue AR and collection priorities.
 
 **Dashboard Preview**
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/96fd20a65fc0ae2abc044ac4a6ad9c91d8ccfa8a/charts/customer_intelligence_dashboard.png)
+![image_alt](https://raw.githubusercontent.com/paolomags100/customer-profiling-and-dashboard-for-decision-making/main/charts/customer_intelligence_dashboard.png)
 
 ### Dashboard Sections
 
