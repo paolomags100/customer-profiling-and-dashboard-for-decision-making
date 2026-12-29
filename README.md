@@ -1,39 +1,39 @@
-# 📊 Wholesale Buy & Sell - Data Science Project
+# 📊 Promo Central - Data Science Project
+https://github.com/user-attachments/assets/bb6994c5-049a-439b-9a0c-234b74da3480
 
-📌 About This Project
+## 📌 About This Project
+An applied Data Science project using PromoCentral's actual business data to generate insights and support better business decisions.
 
-An applied Data Science project using real-world data from a wholesale buy-and-sell business to generate insights and support better business decisions.
+PromoCentral is a buy-and-sell company specializing in corporate gifts and promotional products.
 
-Gabay Supply Co. is a fictional name used to represent the actual business featured in this project while maintaining its confidentiality. The business specializes in corporate gifts and promotional products.
-
-The project focuses on applying Data Science techniques and domain knowledge to uncover customer insights, assess payment behavior, and improve cash flow management to support better business decisions.
+The project focuses on applying **Data Science techniques and domain knowledge** to uncover customer insights, assess payment behavior, and improve cash flow management to support better business decisions.
 
 ## 💼 1. Business Problem
 
-Gabay Supply Co. has faced cash flow challenges from the post-pandemic period through 2026, largely due to large customer orders with payment terms of up to 120 days. The gap between paying suppliers and collecting from customers creates liquidity constraints and reliance on interest-bearing loans.
+PromoCentral has faced cash flow challenges from the post-pandemic period through 2026, largely due to large customer orders with payment terms of up to 120 days. The gap between paying suppliers and collecting from customers creates liquidity constraints and reliance on interest-bearing loans.
 
-The company needs better visibility into customer value, payment behavior, and financial risk to manage receivables and working capital more effectively.
+The company needs better visibility into customer value, payment behavior, and financial risk to manage receivables and working capital more effectively; as well as pinpoint growth opportunities among existing buyers to ensure a more sustainable and longevity in the business
 
 ## 🎯 2. Primary Objectives
 
-With better **customer profile-based action recommendations** and **credit limit recommendations**, GSC can make more informed customer decisions, manage working capital, and prepare for periods of high demand.
+With better **customer profile-based action recommendations** and **credit limit recommendations**, PromoCentral can make more informed customer decisions, manage working capital, and prepare for periods of high demand.
 
 Given these challenges, the project focuses on the following primary objectives:
 
 ### 🎯 Key Objectives of the Data Science Project:
 
-### A. Customer Segmentation Framework & Profiling Model
-- Build and provide insights into GSC's customer base through 3 main dimensions: cash-flow risk, revenue contribution & purchasing behavior. And Apply **rule-based segmentation** to identify the ideal customers
-- Develop a **cash flow risk scoring framework** using payment terms and payment behavior to assess customer overall risk to cash flow.
-- Incorporate a weighted scoring model on which 'best' customer profile to prioritize for growth.
+### A. Exploratory Data Analysis (EDA)
+- Explore sales, customer, and accounts receivable data to identify business trends, patterns, and anomalies.
+- Engineer relevant features and metrics to support customer analysis and business insights.
 
-### B. Accounts Receivable Analysis & Credit Limit Recommendations
-- Conduct an in depth analysis on 2026 AR and late payments and it's impact on GSC's working capital and cash flow.
-- Simulate tax adjustments on projected sales to assess their potential financial impact.
+### B. Customer Segmentation Framework
+- Develop a **rule-based segmentation model** to classify customers across three dimensions: revenue contribution, purchasing behavior, and cash-flow risk.
+- Develop a **customer longevity scoring model** to assess customer idealness based on revenue contribution, purchasing behavior, and cash-flow risk, and evaluate their potential for long-term business value.
 
 ### C. Interactive Business Intelligence Dashboard
-- Develop an interactive **Customer Segmentation Dashboard** to explore customer profiles, risk scores, and recommended actions.
-- Develop an interactive **AR & Tax Projection Dashboard** to monitor receivables, payment behavior, and projected tax impact.
+- Develop an interactive **Customer Intelligence Dashboard** to visualize customer segments, scoring results, and portfolio performance.
+- Integrate analytical outputs into actionable recommendations for customer retention, account development, re-engagement, and collections.
+- Support weekly business operations through scheduled data refreshes, historical snapshots, and up-to-date customer insights.
 
 ### Expected Deliverables
 1. **Clean & transformed dataset** - Analysis-ready dataset with all modelled columns in CSV/Excel format
@@ -43,7 +43,7 @@ Given these challenges, the project focuses on the following primary objectives:
 
 ## 🗂️ 3. Datasets
 
-The data is sourced from Gabay Supply Co.'s **Odoo account**, which contains the company's sales, orders, customer, and invoice records.
+The data is sourced from PromoCentral's **Odoo account**, which contains the company's sales, orders, customer, and invoice records.
 
 I used **Python and Odoo API** to pull and prepare the data, allowing me to retrieve updated records directly without having to repeatedly download files manually.
 
@@ -53,15 +53,15 @@ The following datasets were extracted:
 
 | Dataset     | Description                                                                                                                                                    |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Quotations  | Contains Gabay Supply Co.'s sales orders and quotations, with one record per sales transaction, covering *August 4, 2025 to present*.                                |
-| Order Lines | Contains Gabay Supply Co.'s individual products, quantities, and pricing details, with one record per product per sales order, *covering August 4, 2025 to present*. |
-| Customers   | Contains Gabay Supply Co.'s customer profiles, payment terms with one record per customer.   |
-| Invoices & AR   | Contains Gabay Supply Co.'s invoice records, payment due dates, and outstanding balances, with one record per invoice, covering *January 1, 2025 to present*.        |
+| Quotations  | Contains PromoCentral's sales orders and quotations, with one record per sales transaction, covering *August 4, 2025 to present*.                                |
+| Order Lines | Contains PromoCentral's individual products, quantities, and pricing details, with one record per product per sales order, *covering August 4, 2025 to present*. |
+| Customers   | Contains PromoCentral's customer profiles, payment terms with one record per customer.   |
+| Invoices & AR   | Contains PromoCentral's invoice records, payment due dates, and outstanding balances, with one record per invoice, covering *January 1, 2025 to present*.        |
 
 
 ## ⚙️ 4. Methodology
 
-With GSC having recently adopted Odoo in late 2025, I saw an opportunity to make better use of the data already available in the business.
+With PC having recently adopted Odoo in late 2025, I saw an opportunity to make better use of the data already available in the business.
 
 I started by bringing together previously separate datasets covering sales, customers, invoices, and accounts receivable. Using Python and data science techniques, I integrated the datasets, modelled new relevant features/data points, and explored the data to uncover patterns that could support better business decisions.
 
@@ -77,19 +77,19 @@ The project follows a structured Data Science workflow:
 6. **Customer Segmentation** – Grouping customers based on revenue, purchasing behavior, and payment risk.
 7. **Further Analysis** – Exploring other areas as the project develops.
 
-The goal isn't necessarily to solve GSC's cash flow problem through data alone. It's to give the executive team a better view of the business, with useful metrics and practical tools to help them understand their customers, assess risks, and make more informed decisions.
+The goal isn't necessarily to solve PC's cash flow problem through data alone. It's to give the executive team a better view of the business, with useful metrics and practical tools to help them understand their customers, assess risks, and make more informed decisions.
 
-## 🧩 5. Building the Customer Segmentation Framework:
+## 🧩 5. Customer Segmentation Framework and Methodology
 
-**Healthy cash flow starts with the customer.** It's not enough to generate high sales; customers also need to pay on time, ideally have shorter payment terms, and show potential for consistent repeat purchases. 
 
-To support better customer decisions and prevent future cash flow problems, I built a **Customer Segmentation Framework** to help GSC understand which customers bring the most value, which pose greater collection risks, and which deserve closer attention.
+**Healthy cash flow starts with the customer.** High sales alone are not enough; customers should also have manageable payment terms and consistent purchasing behaviour.
 
-The framework will assess each customer's profile and answer two key questions:
-1. **Idealness:** How valuable and suitable are they for the business? in terms of overall revenue and purchasing behaviour
-2. **Riskiness:** How much risk do they pose to cash flow?
+I used **clustering** to group customers based on Revenue, Purchasing Behaviour, and Cash Flow Risk. These segments were then combined into an overall **Longevity Grade** to assess each customer's value and suitability to the business.
 
-A customer generating the highest sales isn't necessarily the best customer for the business if those sales come with long payment terms and delayed collections.
+The framework evaluates two key areas:
+1. **Idealness:** Revenue contribution and purchasing behaviour.
+2. **Riskiness:** Potential impact on cash flow.
+
 
  --- 
 
@@ -97,20 +97,21 @@ A customer generating the highest sales isn't necessarily the best customer for 
 
 Not all. Here's an example:
 
-- **Ideal Customer: BDO Unibank (Rank 5 in Sales)** 
+- **Ideal Customer: BDO Unibank (Rank 5th in Sales)** 
   - Generates millions in revenue.
   - Shorter payment terms (30 days).
   - Consistently pays on time.
   - Actively places repeat orders throughout the year.
   - **Overall:** High revenue, reliable payments, and consistent purchasing behavior.
 
-- **High Revenue, Higher Risk: PMG Integrated (Rank 1 in Sales)** 
+- **Less Ideal Customer: PMG Integrated (Rank 1st in Sales)** 
   - Generates the highest revenue.
   - Orders frequently.
   - Extended payment terms (120 days).
   - Half of its invoices are overdue.
+  - **Overall:** High revenue, but significant cash flow risk due to long payment terms and overdue invoices.
 
-**The key takeaway:** Distinguish ideal from less ideal customers so GSC can prioritize the right relationships and take action where needed.
+**The key process:** Distinguish ideal from less ideal customers so PC can prioritize the right relationships and take action where needed.
 
 
 ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/dbeeeffb9b3d1e517ef73e25ee7c39c35ae37e25/charts/sample-ideal-customer.png)
@@ -123,32 +124,26 @@ I determined the framework should be based on actual available data combining **
 ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/c89e28af7027e588ad557053cf3f44ade1df2a9c/charts/customer_segment_framework.png)
 
 1. **🚩 Cash Flow Risk** - How much does the customer impact cashflow? Factoring in features like payment terms, overdue AR & payment ratio
-
+   
 2. **💰 Revenue Contribution** - How much revenue does the customer bring in? Factoring in lifetime revenue contribution in 2026
-
+   
 3. **🛒 Purchasing Behaviour** - And How frequent does the customer purchase and how valuable are the orders? Factoring in months active, total orders, average order value and average basket size
 
 Note: Further features were also added to the data to provide other useful information such as ***Recency*** (How recent have they ordered?) but not part of the framework.
 
-### And what method will use to classify them?
+### And what method will use to cluster them?
 ---
 
-I used a **rule-based segmentation** approach to classify customers based on thresholds from key business metrics because:
+I used a **rule-based segmentation** approach to cluster customers based on thresholds from key business metrics because:
 
-1. It is a simple and interpretable way to classify customers based on actual business activity.
-2. The sample size is relatively small (fewer than 200 customers), making rule-based segmentation more practical than applying complex clustering or machine learning models.
-
-### What are the data points? (a.k.a feature engineering)
-----
-dasd
-asdasd
-
-asdasd
+-  It is a simple and interpretable way to classify customers based on actual business activity.
+   
+- The sample size is relatively small (fewer than 200 customers), making rule-based segmentation more practical than applying complex clustering or machine learning models.
 
 
 ### What are the 3 segments?
 ---
-### 1. Cash-Flow Risk Segmentation
+### 1. Cash-Flow Risk 
 
 First, I evaluated the features that best capture cash flow exposure and identified two main drivers: **payment terms** and **% overdue AR**. 
 
@@ -156,10 +151,10 @@ I assigned a 50/50 weight to both, as they equally contribute to cash flow expos
 
 **Results**
 
-- A bulk of GSC's customers (42) are classified as very healthy to cash flow (short payment terms, low overdue)
+- A bulk of PC's customers (42) are classified as very healthy to cash flow (short payment terms, low overdue)
 - Although only 13 customers are classified as High Risk, they account for ₱41.5M in total AR. **Proactive collection management is recommended to minimize cash flow exposure.**
 - 80 combined are Unsepcified payment terms and No Invoice, which needs to be specified properly to come up with the score
-
+  
 ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/cf0ed65d2a82c6c9006b6c4ecae37cd86b00777e/charts/cashflow_risk_summary.png)
 
 ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/a14288cfc92bf5e5264b46986bae0d1892a8e6dc/charts/cashflow_risk_totalAR.png)
@@ -191,11 +186,11 @@ I assigned a 50/50 weight to both, as they equally contribute to cash flow expos
 
 
 
-### 2. Revenue Contribution Segmentation (Rule-Based)
+### 2. Revenue Contribution
 
 Next, I created segments based on who generated the most ACTUAL revenue (untaxed sales) for the company in 2026, using the three existing groupings within the company: Whales, Dolphins, and Fish. This time, the segments are based on actual sales data.
 
-I used the **Pareto Principle (80/20 rule)** as a reference, but applied business-defined revenue thresholds rather than a strict Pareto segmentation. The results showed a similar pattern: roughly **19% of GSC's customers generate 86% of total untaxed sales**.
+I used the **Pareto Principle (80/20 rule)** as a reference, but applied business-defined revenue thresholds rather than a strict Pareto segmentation. The results showed a similar pattern: roughly **19% of PC's customers generate 86% of total untaxed sales**.
 
 **Results**
 
@@ -220,7 +215,7 @@ Looking at the 2026 trend; it is obvious to see that the combined purchases of W
 
 ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/4ca60aa6c50b838c44beb18e93f9292d8f900710/charts/top_10_revenue.png)
 
-### 3. Purchasing Behaviour Segmentation (Rule-Based)
+### 3. Purchasing Behaviour
 
 Lastly, I grouped segments based on purchasing behaviour to capture repeat & first time purchasers, frequency and value per order:
 - months active purchasing
@@ -262,17 +257,35 @@ There's Opportunity Found to Grow these customers
 - **Developing:** ≥ 2 orders but does not meet established criteria.
 
 
+## 🚀 6. Key Results & Business Insights
+*Note: Key Business Insights are updated as of December 14 2026*
 
-## 🚀 6. Key Insights & Recommendations
-----
 **2026 Data Sources:**
 - **Invoices & AR** – Odoo Accounting and offline records
 - **Sales & Orders** – Odoo Quotations
 - **Customer Information** – Odoo CRM
------
-### 🔑 What Customer Sales and AR Data Reveals
 
-**1. A few customers are tying up millions in cash, putting pressure on GSC's ability to fund operations**
+---
+### Key Results
+
+**Total Analyzed**
+- 158 purchasing customers
+- 69 repeat purchasers
+- 666 issued invoices
+
+**Customer Segmentation**
+- Applied customer segmentation and longevity grading across 158 customers
+- Identified 5 Ideal customer profiles for relationship retention **(14% of total sales)**
+- Flagged 18 High Risk and 7 Low Risk customers for collection efforts and payment term review
+- Identified 85 Growth Opportunity customers for focused targeting in 2027 **(58% of total sales)**
+
+**Data Cleaning**
+- Identified and tagged 87 customer name variations *(for company review)*
+- Flagged 74 customers with unspecified payment terms *(for company review)*
+-----
+### 🔑 Key Business Insights
+
+**1. A few customers are tying up millions in cash, putting pressure on PC's ability to fund operations**
 - 25% of total AR (₱34.2M) remains unpaid, with ₱13M overdue. Some balances have been outstanding for up to 7 months, highlighting the need to prioritize collections.
 
 ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/5072b05075621e907927e8abea13ad0297007967/charts/2026_AR_table.png)
@@ -294,16 +307,14 @@ There's Opportunity Found to Grow these customers
 ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/fd1c25fa19d1b999a4fdf58be7728c4372463de9/charts/loyalty_scatter.png)
 
 **3. Most customers are healthy to cashflow, but a smaller group poses greater cash-flow risks.**
-- Most GSC customers (53) fall under `Very Healthy` and `Healthy` segments (short payment terms and/or low to no overdue balances), presenting an opportunity to strengthen these existing relationships.
+- Most PC customers (53) fall under `Very Healthy` and `Healthy` segments (short payment terms and/or low to no overdue balances), presenting an opportunity to strengthen these existing relationships.
 
 - However, just 20 `Low` and `High Risk` customers account for **55.6% of total AR (₱74.4M)**, making their closer monitoring and management a greater immediate priority heading into 2027.
-
+  
 ![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/fd1c25fa19d1b999a4fdf58be7728c4372463de9/charts/cashflow_risk_summary.png)
 
 
-
-### 💡 Recommendations for Sustainable Growth and Healthier Cash Flow for 2027
-----
+## 💡 7. Recommendations
 
 **1. Immediate Actions – Resolve Cash Flow ASAP**
 - Have **Finance prioritize collections** from the top 15 customers, which account for 90% of total overdue AR.
@@ -324,7 +335,40 @@ There's Opportunity Found to Grow these customers
 - **Work with Finance to review extended payment terms**, especially 120-day arrangements, to reduce prolonged AR exposure and protect working capital.pop
 
 
-## 🛠️ 7. Monitoring Progress (Interactive Dashboard)
+## 🛠️ 8. Customer Intelligence Dashboard
 
-- Cleaned & Transformed Dataset with indicators
-- Interactive Dashboard to monitor your progress
+I created an interactive Customer Intelligence dashboard meant for the Business Owner, Account Executives, and Finance team to support in their weekly operations.
+
+Dashboard Link: https://buy-and-sell-risk-profile-and-customer-segmentation-skp34r5hcg.streamlit.app/
+
+The tool aims to:
+
+1. **Provide an overview of PC's seller profiles** through Revenue, Cash Flow Risk, Purchasing Behaviour, and overall Longevity Grade.
+   
+2. **Recommend weekly seller actions**, including collections, account development, and re-engagement.
+   
+3. **Monitor latest customer activity** by identifying active, lapsing, and inactive sellers, tracking active and soon-to-expire quotations, and highlighting overdue AR and collection priorities.
+
+**Dashboard Preview**
+![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/96fd20a65fc0ae2abc044ac4a6ad9c91d8ccfa8a/charts/customer_intelligence_dashboard.png)
+
+### Dashboard Sections
+
+1. **Customer Segmentation Breakdown** — An overview of PC's customer profile mix and its relationship to customer count, sales, and overdue AR.
+   
+2. **Customer Profile Scores** — An overview of the overall scores across PC's customer portfolio.
+   
+3. **Customer Priority & Action Center** — Helps Account Executives and Finance manage weekly operations by providing customer recommendations, tracking live quotations, customer activity, overdue AR, and growth opportunities.
+
+### Dashboard Features
+- Global filters to view the data from different perspectives.
+- Downloadable, clean, and transformed customer master dataset in CSV format.
+- Weekly dataset refresh with the ability to view historical snapshots.
+  
+## 📌 9. Closing Highlights
+
+- 🎯 **Customer Segmentation** gives the business a clearer view of its customer portfolio and where targeted actions are needed.
+
+- 🔍 **Customer Longevity Assessment** shows an average grade of "C - Sub-optimal" across 158 purchasing customers, highlighting opportunities to improve customer retention and long-term value.
+
+- 🖥️ **Customer Intelligence Dashboard** provides the business with a practical, hands-on tool that consolidates clean, updated data into one platform for decision-making and weekly monitoring.
