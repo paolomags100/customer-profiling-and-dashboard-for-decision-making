@@ -1,8 +1,8 @@
 # 📊 Promo Central - Data Science Project
-https://github.com/user-attachments/assets/bb6994c5-049a-439b-9a0c-234b74da3480
+https://github.com/user-attachments/assets/a3e7ca2c-4828-4eef-ade7-61d3274f9f27
 
 ## 📌 About This Project
-*🔒 PRIVACY NOTICE: All customer names have been replaced with synthetic names to protect business confidentiality. Financial figures and analytical findings are retained.*
+***🔒 PRIVACY NOTICE: All customer names have been replaced with synthetic names to protect business confidentiality. Financial figures and analytical findings are retained.***
 
 An applied Data Science project using PromoCentral's actual business data to generate insights and support better business decisions.
 
