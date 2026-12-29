@@ -5,8 +5,8 @@ on:
   workflow_dispatch:
 
   schedule:
-    # Daily at 6:00 AM Philippine time
-    - cron: "0 23 29 12 *"
+    # Daily at 7:00 AM Philippine time (11:00 PM UTC)
+    - cron: "0 23 * * *"
 
 jobs:
   refresh:
@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -51,20 +53,45 @@ jobs:
 
       - name: Verify refreshed CSV files
         run: |
+          echo "Current directory:"
+          pwd
+
+          echo "CSV file locations:"
+          find . \( \
+            -name "merged_summary_df_db.csv" \
+            -o -name "merged_transaction_df_db.csv" \
+          \) -not -path "./.git/*"
+
+          echo "Checking generated CSV files:"
           test -s merged_summary_df_db.csv
           test -s merged_transaction_df_db.csv
-          echo "CSV refresh successful."
+
+          ls -lh merged_summary_df_db.csv merged_transaction_df_db.csv
+
+          echo "Git status:"
+          git status --short
+
+          echo "CSV verification successful."
 
       - name: Push refreshed CSV files to GitHub
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add merged_summary_df_db.csv merged_transaction_df_db.csv
+          # Force-add CSVs in case they are covered by .gitignore
+          git add -f merged_summary_df_db.csv merged_transaction_df_db.csv
+
+          echo "Staged changes:"
+          git diff --cached --stat
 
           if ! git diff --cached --quiet; then
+            echo "Changes detected. Committing refreshed CSV files."
+
             git commit -m "Daily PromoCentral data refresh"
-            git push
+
+            git push origin HEAD:main
+
+            echo "CSV files successfully pushed to GitHub."
           else
-            echo "No changes in CSV files."
+            echo "No changes detected. CSV files are already up to date."
           fi
