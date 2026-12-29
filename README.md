@@ -97,24 +97,22 @@ The framework evaluates two key areas:
 
 Not all. Here's an example:
 
-- **Ideal Customer: BDO Unibank (Rank 5th in Sales)** 
-  - Generates millions in revenue.
+- **Ideal Customer: Hilltop Build Supply (Rank 7th in Sales)**
+  - Generates over ₱5.1M in untaxed sales.
   - Shorter payment terms (30 days).
-  - Consistently pays on time.
-  - Actively places repeat orders throughout the year.
-  - **Overall:** High revenue, reliable payments, and consistent purchasing behavior.
+  - No overdue invoices as of December 29, 2026.
+  - Placed 23 orders.
+  - **Overall:** Strong revenue, reliable payments, and repeat purchasing behavior.
 
-- **Less Ideal Customer: PMG Integrated (Rank 1st in Sales)** 
-  - Generates the highest revenue.
-  - Orders frequently.
+- **Less Ideal Customer: Northline Print Depot (Rank 1st in Sales)**
+  - Generates the highest revenue, at over ₱30.3M in untaxed sales.
+  - Placed 92 orders.
   - Extended payment terms (120 days).
-  - Half of its invoices are overdue.
-  - **Overall:** High revenue, but significant cash flow risk due to long payment terms and overdue invoices.
+  - 22 of its 114 invoices are overdue as of December 29, 2026.
+  - **Overall:** Highest revenue, but significant cash flow exposure due to long payment terms and overdue invoices.
 
 **The key process:** Distinguish ideal from less ideal customers so PC can prioritize the right relationships and take action where needed.
 
-
-![image_alt](https://raw.githubusercontent.com/paolomags100/buy-and-sell-risk-profile-and-customer-segmentation/dbeeeffb9b3d1e517ef73e25ee7c39c35ae37e25/charts/sample-ideal-customer.png)
 
 ### So how will I be building and approaching this framework?
 --- 
@@ -175,7 +173,7 @@ I assigned a 50/50 weight to both, as they equally contribute to cash flow expos
 
 **Classification Thresholds**
 
-**How I fine-tuned the thresholds:** I experimented with different cutoffs and reviewed customer classifications to make sure the risk segments reflected their actual cash flow exposure. For example, I wanted Konica, which has 120-day payment terms but less than 1% overdue AR, to be classified as Low Risk rather than Healthy.
+**How I fine-tuned the thresholds:** I experimented with different cutoffs and reviewed customer classifications to make sure the risk segments reflected their actual cash flow exposure. For example, I wanted Lakbay Home Center, which has 120-day payment terms but less than 1% overdue AR, to be classified as Low Risk rather than Healthy.
 
 | Risk Segment | Cash Flow Risk Score | Definition |
 |---|---:|---|
