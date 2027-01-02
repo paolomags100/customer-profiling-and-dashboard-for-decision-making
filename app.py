@@ -31,7 +31,7 @@ html, body, [class*="css"] {
 }
 
 .stApp {
-    background-color: #F5F6F8;
+    background: linear-gradient(180deg, #F7F9FC 0%, #F1F4F8 100%);
     color: #252B33;
 }
 
@@ -97,22 +97,30 @@ p, label, .stCaption {
 
 .section-blue {
     border-left: 4px solid #2878B5;
-    padding-left: 9px;
+    background: linear-gradient(90deg, #E8F2FB 0%, rgba(232,242,251,0.25) 100%);
+    border-radius: 0 8px 8px 0;
+    padding: 6px 10px;
 }
 
 .section-red {
     border-left: 4px solid #E85D4A;
-    padding-left: 9px;
+    background: linear-gradient(90deg, #FCEDEA 0%, rgba(252,237,234,0.25) 100%);
+    border-radius: 0 8px 8px 0;
+    padding: 6px 10px;
 }
 
 .section-green {
     border-left: 4px solid #2E8B57;
-    padding-left: 9px;
+    background: linear-gradient(90deg, #EAF5EE 0%, rgba(234,245,238,0.25) 100%);
+    border-radius: 0 8px 8px 0;
+    padding: 6px 10px;
 }
 
 .section-neutral {
-    border-left: 4px solid #AAB2BD;
-    padding-left: 9px;
+    border-left: 4px solid #7B8794;
+    background: linear-gradient(90deg, #EDF0F4 0%, rgba(237,240,244,0.25) 100%);
+    border-radius: 0 8px 8px 0;
+    padding: 6px 10px;
 }
 
 div[data-testid="stMetric"] {
@@ -121,7 +129,12 @@ div[data-testid="stMetric"] {
     border-radius: 9px;
     padding: 8px 11px !important;
     min-height: 68px;
-    box-shadow: 0 1px 2px rgba(20, 30, 40, 0.025);
+    box-shadow: 0 2px 7px rgba(20, 30, 40, 0.055);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(20, 30, 40, 0.09);
 }
 
 div[data-testid="stMetricLabel"],
@@ -212,16 +225,77 @@ div[data-baseweb="select"] span,
     font-size: 11px !important;
 }
 
+
+.dod-kpi {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 78px;
+    background: #FFFFFF;
+    border: 1px solid #E6E9ED;
+    border-radius: 9px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    box-shadow: 0 2px 7px rgba(20, 30, 40, 0.055);
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.dod-kpi:hover {
+    transform: translateY(-2px);
+    border-color: #C9D5E2;
+    box-shadow: 0 5px 14px rgba(20, 30, 40, 0.09);
+}
+.dod-kpi-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #737B86;
+    line-height: 1.35;
+}
+.dod-kpi-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #252B33;
+    line-height: 1.2;
+}
+.dod-kpi-change {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    line-height: 1.25;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: 0.05px;
+    border: 1px solid rgba(0,0,0,0.035);
+}
+.dod-kpi-change em {
+    font-style: italic;
+    font-weight: 700;
+    opacity: 0.9;
+}
+.dod-kpi-change .dod-arrow {
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 800;
+    line-height: 1;
+}
+
 .overdue-kpi {
     box-sizing: border-box;
     width: 100%;
     min-height: 68px;
     background: #FFFFFF;
     border: 1px solid #E6E9ED;
-    border-radius: 9px;
-    padding: 8px 11px;
+    border-radius: 10px;
+    padding: 9px 12px;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 2px 7px rgba(20, 30, 40, 0.055);
 }
 
 .overdue-kpi-label {
@@ -293,6 +367,10 @@ df["snapshot_date"] = pd.to_datetime(
     df["snapshot_date"],
     errors="coerce"
 ).dt.normalize()
+
+# Preserve historical snapshots in memory for DoD comparisons only.
+# No DoD values are written back to the CSV.
+all_snapshots_df = df.copy()
 
 snapshot_dates = sorted(
     df["snapshot_date"].dropna().unique(),
@@ -480,6 +558,223 @@ if "cashflow_risk_segment" in base_df.columns:
 
 
 # ==================================================
+# DAY-OVER-DAY COMPARISON
+# Compare against the previous available snapshot.
+# Apply the same global filters to both snapshots.
+# ==================================================
+
+previous_dates = [
+    date for date in snapshot_dates
+    if date < selected_snapshot_date
+]
+
+previous_snapshot_date = max(previous_dates) if previous_dates else None
+
+if previous_snapshot_date is not None:
+    previous_df = all_snapshots_df[
+        all_snapshots_df["snapshot_date"] == previous_snapshot_date
+    ].copy()
+
+    if search.strip():
+        previous_df = previous_df[
+            previous_df["master_company_name"].astype(str).str.contains(
+                search.strip(), case=False, na=False, regex=False
+            )
+        ]
+
+    if "employee_name" in previous_df.columns and selected_ae_global:
+        previous_df = previous_df[
+            previous_df["employee_name"].isin(selected_ae_global)
+        ]
+
+    if "payment_terms" in previous_df.columns and selected_payment_global:
+        previous_df = previous_df[
+            previous_df["payment_terms"].isin(selected_payment_global)
+        ]
+
+    if "longevity_grade" in previous_df.columns and selected_grade_global:
+        previous_df = previous_df[
+            previous_df["longevity_grade"].isin(selected_grade_global)
+        ]
+
+    if "revenue_segment" in previous_df.columns and selected_revenue_global:
+        previous_df = previous_df[
+            previous_df["revenue_segment"].isin(selected_revenue_global)
+        ]
+
+    if "behaviour_segment" in previous_df.columns and selected_behaviour_global:
+        previous_df = previous_df[
+            previous_df["behaviour_segment"].isin(selected_behaviour_global)
+        ]
+
+    if "cashflow_risk_segment" in previous_df.columns and selected_cashflow_global:
+        previous_df = previous_df[
+            previous_df["cashflow_risk_segment"].isin(selected_cashflow_global)
+        ]
+else:
+    previous_df = pd.DataFrame()
+
+
+def dod_value(current_value, previous_value, prefix="", suffix="", decimals=0):
+    """Return an absolute DoD delta string; None when no prior snapshot exists."""
+    if previous_snapshot_date is None:
+        return None
+    try:
+        if pd.isna(current_value) or pd.isna(previous_value):
+            return None
+        difference = float(current_value) - float(previous_value)
+    except (TypeError, ValueError):
+        return None
+
+    sign = "+" if difference > 0 else ""
+    return f"{sign}{prefix}{difference:,.{decimals}f}{suffix}"
+
+
+
+def render_dod_metric(
+    container,
+    label,
+    value,
+    current_value,
+    previous_value,
+    prefix="",
+    suffix="",
+    decimals=0,
+    color_mode="normal",
+    always_grey=False,
+    help_text=None,
+):
+    """Render a KPI card with an italicized DoD line and explicit direction."""
+    delta_text = "N/A"
+    arrow = ""
+    color = "#66717D"
+    background = "#EEF1F4"
+
+    try:
+        if previous_value is not None and pd.notna(current_value) and pd.notna(previous_value):
+            difference = float(current_value) - float(previous_value)
+            if abs(difference) < 1e-9:
+                delta_text = f"{prefix}{0:,.{decimals}f}{suffix}"
+                arrow = "→"
+            else:
+                sign = "+" if difference > 0 else ""
+                delta_text = f"{sign}{prefix}{difference:,.{decimals}f}{suffix}"
+                arrow = "↑" if difference > 0 else "↓"
+
+                if not always_grey:
+                    favorable = difference > 0 if color_mode == "normal" else difference < 0
+                    color = "#187A43" if favorable else "#C83232"
+                    background = "#E5F6EC" if favorable else "#FDE9E9"
+    except (TypeError, ValueError):
+        pass
+
+    if always_grey:
+        color = "#66717D"
+        background = "#EEF1F4"
+
+    help_attr = f' title="{help_text}"' if help_text else ""
+    container.markdown(
+        f"""
+        <div class="dod-kpi"{help_attr}>
+            <div class="dod-kpi-label">{label}</div>
+            <div class="dod-kpi-value">{value}</div>
+            <div class="dod-kpi-change" style="color:{color}; background:{background};">
+                <em>DoD:</em> <span class="dod-arrow">{arrow}</span> {delta_text}
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def previous_unique_count(frame, mask=None):
+    subset = frame if mask is None else frame.loc[mask]
+    return subset["master_company_name"].nunique()
+
+
+def previous_weighted_overdue_days(frame):
+    overdue = frame[
+        (frame["amount_overdue"].fillna(0) > 0) &
+        (frame["count_invoices_overdue"].fillna(0) > 0)
+    ]
+    invoice_count = overdue["count_invoices_overdue"].sum()
+    if invoice_count <= 0:
+        return 0
+    return (
+        overdue["avg_days_overdue"].fillna(0) *
+        overdue["count_invoices_overdue"]
+    ).sum() / invoice_count
+
+
+# Previous-snapshot KPI values use the same definitions as current cards.
+if previous_snapshot_date is not None:
+    prev_total_customers = previous_df["master_company_name"].nunique()
+    prev_repeat_customers = previous_unique_count(
+        previous_df, previous_df["total_orders"].fillna(0) >= 2
+    )
+    prev_active_customers = previous_unique_count(
+        previous_df, previous_df["recency_status"] == "Active"
+    )
+    prev_lapsing_customers = previous_unique_count(
+        previous_df, previous_df["recency_status"] == "Lapsing"
+    )
+    prev_inactive_customers = previous_unique_count(
+        previous_df, previous_df["recency_status"] == "Inactive"
+    )
+    prev_new_customers = previous_df["new_customer_l30d"].fillna(0).sum()
+
+    # Portfolio-level sales and receivables KPIs for DoD comparison.
+    prev_total_sales = previous_df["total_sales"].fillna(0).sum()
+    prev_total_untaxed_sales = previous_df["total_untaxed_sales"].fillna(0).sum()
+    prev_total_orders = previous_df["total_orders"].fillna(0).sum()
+    prev_aov = (
+        prev_total_untaxed_sales / prev_total_orders
+        if prev_total_orders > 0 else 0
+    )
+    prev_total_unpaid_ar = previous_df["unpaid_ar"].fillna(0).sum()
+
+    prev_overall_score = previous_df["priority_score"].mean()
+    prev_cashflow_score = previous_df["cashflow_risk_scores"].mean()
+    prev_revenue_score = previous_df["revenue_scores"].mean()
+    prev_loyalty_score = previous_df["loyalty_scores"].mean()
+
+    prev_customers_with_active_quotations = previous_unique_count(
+        previous_df, previous_df["active_quotation_count"].fillna(0) > 0
+    )
+    prev_active_quotation_count = previous_df["active_quotation_count"].fillna(0).sum()
+    prev_expiring_quotation_count = previous_df["expiring_quotation_count"].fillna(0).sum()
+    prev_active_quotation_amount = previous_df["active_quotation_amount"].fillna(0).sum()
+
+    prev_overdue_customers = previous_unique_count(
+        previous_df, previous_df["amount_overdue"].fillna(0) > 0
+    )
+    prev_overdue_invoices = previous_df["count_invoices_overdue"].fillna(0).sum()
+    prev_overdue_ar = previous_df["amount_overdue"].fillna(0).sum()
+    prev_total_ar = previous_df["ar_amount"].fillna(0).sum()
+    prev_overdue_ar_percentage = (
+        prev_overdue_ar / prev_total_ar * 100 if prev_total_ar > 0 else 0
+    )
+    prev_avg_days_overdue = previous_weighted_overdue_days(previous_df)
+
+    prev_growth_segments = [
+        "Developing High-Value", "Developing Mid-Value", "High Value-First Time"
+    ]
+    prev_normalized_behaviour = (
+        previous_df["behaviour_segment"].astype(str).str.strip().str.lower()
+        .str.replace("_", " ", regex=False)
+        .str.replace("-", " ", regex=False)
+        .str.replace(r"\s+", " ", regex=True)
+    )
+    prev_growth_labels = [x.lower().replace("-", " ") for x in prev_growth_segments]
+    prev_growth_df = previous_df[
+        prev_normalized_behaviour.isin(prev_growth_labels)
+    ]
+    prev_growth_customers = prev_growth_df["master_company_name"].nunique()
+    prev_inactive_growth_customers = prev_growth_df[
+        prev_growth_df["days_since_last_purchase"].fillna(0) > 90
+    ]["master_company_name"].nunique()
+
+# ==================================================
 # DASHBOARD HEADER
 # ==================================================
 
@@ -521,6 +816,15 @@ with header_col3:
 
 st.divider()
 
+if previous_snapshot_date is not None:
+    st.caption(
+        "DoD comparison: "
+        f"{pd.Timestamp(previous_snapshot_date).strftime('%b %d, %Y')} → "
+        f"{pd.Timestamp(selected_snapshot_date).strftime('%b %d, %Y')}"
+    )
+else:
+    st.caption("DoD comparison unavailable: no previous snapshot.")
+
 
 # ==================================================
 # 1. CUSTOMER SEGMENT BREAKDOWN
@@ -531,7 +835,123 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.caption("Executive Overview")
+# ==================================================
+# PORTFOLIO PERFORMANCE
+# ==================================================
+
+st.markdown(
+    '<div class="section-green" style="font-size:14px; '
+    'font-weight:700; margin-top:10px; margin-bottom:8px;">'
+    'Portfolio Performance</div>',
+    unsafe_allow_html=True
+)
+
+total_sales = df["total_sales"].fillna(0).sum()
+total_untaxed_sales = df["total_untaxed_sales"].fillna(0).sum()
+total_orders = df["total_orders"].fillna(0).sum()
+
+# Portfolio AOV is calculated as total untaxed sales divided by total orders.
+# This gives a weighted overall AOV rather than averaging customer-level AOVs.
+aov = total_untaxed_sales / total_orders if total_orders > 0 else 0
+
+total_unpaid_ar = df["unpaid_ar"].fillna(0).sum()
+
+portfolio_col1, portfolio_col2, portfolio_col3, portfolio_col4, portfolio_col5 = st.columns(
+    5, gap="small"
+)
+
+render_dod_metric(
+    portfolio_col1,
+    "Total Sales",
+    f"₱{total_sales:,.0f}",
+    total_sales,
+    prev_total_sales if previous_snapshot_date is not None else None,
+    prefix="₱",
+    help_text="Total sales, including applicable taxes, across the selected customer portfolio."
+)
+
+render_dod_metric(
+    portfolio_col2,
+    "Total Untaxed Sales",
+    f"₱{total_untaxed_sales:,.0f}",
+    total_untaxed_sales,
+    prev_total_untaxed_sales if previous_snapshot_date is not None else None,
+    prefix="₱",
+    help_text="Total untaxed sales across the selected customer portfolio."
+)
+
+render_dod_metric(
+    portfolio_col3,
+    "Total Orders",
+    f"{total_orders:,.0f}",
+    total_orders,
+    prev_total_orders if previous_snapshot_date is not None else None,
+    help_text="Total number of orders across the selected customer portfolio."
+)
+
+render_dod_metric(
+    portfolio_col4,
+    "Average Order Value (AOV)",
+    f"₱{aov:,.0f}",
+    aov,
+    prev_aov if previous_snapshot_date is not None else None,
+    prefix="₱",
+    help_text="Total untaxed sales divided by total orders."
+)
+
+render_dod_metric(
+    portfolio_col5,
+    "Total Unpaid AR",
+    f"₱{total_unpaid_ar:,.0f}",
+    total_unpaid_ar,
+    prev_total_unpaid_ar if previous_snapshot_date is not None else None,
+    prefix="₱",
+    color_mode="inverse",
+    help_text="Total outstanding unpaid accounts receivable."
+)
+
+
+# ==================================================
+# CUSTOMER OVERVIEW
+# ==================================================
+
+st.markdown(
+    '<div class="section-neutral" style="font-size:14px; '
+    'font-weight:700; margin-top:10px; margin-bottom:8px;">'
+    'Customer Overview</div>',
+    unsafe_allow_html=True
+)
+
+total_customers = df["master_company_name"].nunique()
+repeat_customers = df[df["total_orders"].fillna(0) >= 2]["master_company_name"].nunique()
+active_customers = df.loc[df["recency_status"] == "Active", "master_company_name"].nunique()
+lapsing_customers = df.loc[df["recency_status"] == "Lapsing", "master_company_name"].nunique()
+inactive_customers = df.loc[df["recency_status"] == "Inactive", "master_company_name"].nunique()
+new_customers = df["new_customer_l30d"].fillna(0).sum()
+
+col1, col2, col3, col4, col5, col6 = st.columns(6, gap="small")
+
+render_dod_metric(col1, "Total Customers", f"{total_customers:,.0f}",
+                  total_customers, prev_total_customers if previous_snapshot_date is not None else None)
+render_dod_metric(col2, "Repeat Customers", f"{repeat_customers:,.0f}",
+                  repeat_customers, prev_repeat_customers if previous_snapshot_date is not None else None,
+                  help_text="Customers with at least 2 orders.")
+render_dod_metric(col3, "Active Customers", f"{active_customers:,.0f}",
+                  active_customers, prev_active_customers if previous_snapshot_date is not None else None,
+                  help_text="Customers with at least one order in the last 60 days.")
+# Lapsing customer movement is intentionally neutral/grey at all times.
+render_dod_metric(col4, "Lapsing Customers", f"{lapsing_customers:,.0f}",
+                  lapsing_customers, prev_lapsing_customers if previous_snapshot_date is not None else None,
+                  always_grey=True,
+                  help_text="Customers with no orders in the last 60 days, but at least one order in the last 90 days.")
+render_dod_metric(col5, "Inactive Customers", f"{inactive_customers:,.0f}",
+                  inactive_customers, prev_inactive_customers if previous_snapshot_date is not None else None,
+                  color_mode="inverse",
+                  help_text="Customers with no orders in the last 90 days.")
+render_dod_metric(col6, "New Customers", f"{new_customers:,.0f}",
+                  new_customers, prev_new_customers if previous_snapshot_date is not None else None,
+                  help_text="Customers whose first purchase was within the last 30 days.")
+
 
 metric_option = st.radio(
     "View by:",
@@ -888,36 +1308,42 @@ col1.metric(
     overall_longevity_grade
 )
 
-col2.metric(
+render_dod_metric(
+    col2,
     "Overall Profile Score",
-    f"{overall_profile_score:.2f}"
-    if pd.notna(overall_profile_score) else "N/A"
+    f"{overall_profile_score:.2f}" if pd.notna(overall_profile_score) else "N/A",
+    overall_profile_score,
+    prev_overall_score if previous_snapshot_date is not None else None,
+    decimals=2,
 )
-
 
 # COMPONENT SCORES
 
 col1, col2, col3 = st.columns(3, gap="small")
 
-col1.metric(
-    "Cash Flow Risk Score",
-    f"{cashflow_score:.2f}"
-    if pd.notna(cashflow_score) else "N/A",
-    help="Measures customer payment terms and overdue receivables exposure."
+render_dod_metric(
+    col1, "Cash Flow Risk Score",
+    f"{cashflow_score:.2f}" if pd.notna(cashflow_score) else "N/A",
+    cashflow_score,
+    prev_cashflow_score if previous_snapshot_date is not None else None,
+    decimals=2,
+    help_text="Measures customer payment terms and overdue receivables exposure.",
 )
-
-col2.metric(
-    "Revenue Score",
-    f"{revenue_score:.2f}"
-    if pd.notna(revenue_score) else "N/A",
-    help="Measures the customer's contribution to total revenue."
+render_dod_metric(
+    col2, "Revenue Score",
+    f"{revenue_score:.2f}" if pd.notna(revenue_score) else "N/A",
+    revenue_score,
+    prev_revenue_score if previous_snapshot_date is not None else None,
+    decimals=2,
+    help_text="Measures the customer's contribution to total revenue.",
 )
-
-col3.metric(
-    "Purchasing Behaviour Score",
-    f"{loyalty_score:.2f}"
-    if pd.notna(loyalty_score) else "N/A",
-    help="Measures purchasing frequency and customer purchasing behaviour."
+render_dod_metric(
+    col3, "Purchasing Behaviour Score",
+    f"{loyalty_score:.2f}" if pd.notna(loyalty_score) else "N/A",
+    loyalty_score,
+    prev_loyalty_score if previous_snapshot_date is not None else None,
+    decimals=2,
+    help_text="Measures purchasing frequency and customer purchasing behaviour.",
 )
 
 st.divider()
@@ -930,82 +1356,6 @@ st.divider()
 st.markdown(
     '<div class="section-heading">Customer Priority & Action Center</div>',
     unsafe_allow_html=True
-)
-
-
-# ==================================================
-# CUSTOMER OVERVIEW
-# ==================================================
-
-st.markdown(
-    '<div class="section-neutral" style="font-size:14px; '
-    'font-weight:700; margin-top:10px; margin-bottom:8px;">'
-    'Customer Overview</div>',
-    unsafe_allow_html=True
-)
-
-total_customers = df["master_company_name"].nunique()
-
-repeat_customers = (
-    df[df["total_orders"].fillna(0) >= 2]
-    ["master_company_name"].nunique()
-)
-
-active_customers = (
-    df.loc[
-        df["recency_status"] == "Active",
-        "master_company_name"
-    ].nunique()
-)
-
-lapsing_customers = (
-    df.loc[
-        df["recency_status"] == "Lapsing",
-        "master_company_name"
-    ].nunique()
-)
-
-inactive_customers = (
-    df.loc[
-        df["recency_status"] == "Inactive",
-        "master_company_name"
-    ].nunique()
-)
-
-new_customers = df["new_customer_l30d"].fillna(0).sum()
-
-col1, col2, col3, col4, col5, col6 = st.columns(6, gap="small")
-
-col1.metric("Total Customers", f"{total_customers:,.0f}")
-
-col2.metric(
-    "Repeat Customers",
-    f"{repeat_customers:,.0f}",
-    help="Customers with at least 2 orders."
-)
-
-col3.metric(
-    "Active Customers",
-    f"{active_customers:,.0f}",
-    help="Customers with at least one order in the last 60 days."
-)
-
-col4.metric(
-    "Lapsing Customers",
-    f"{lapsing_customers:,.0f}",
-    help="Customers with no orders in the last 60 days, but at least one order in the last 90 days."
-)
-
-col5.metric(
-    "Inactive Customers",
-    f"{inactive_customers:,.0f}",
-    help="Customers with no orders in the last 90 days."
-)
-
-col6.metric(
-    "New Customers",
-    f"{new_customers:,.0f}",
-    help="Customers whose first purchase was within the last 30 days."
 )
 
 
@@ -1038,28 +1388,30 @@ active_quotation_amount = (
 
 col1, col2, col3, col4 = st.columns(4, gap="small")
 
-col1.metric(
-    "Customers with Active Quotations",
-    f"{customers_with_active_quotations:,.0f}",
-    help="Number of unique customers with at least one active quotation."
+render_dod_metric(
+    col1, "Customers with Active Quotations", f"{customers_with_active_quotations:,.0f}",
+    customers_with_active_quotations,
+    prev_customers_with_active_quotations if previous_snapshot_date is not None else None,
+    help_text="Number of unique customers with at least one active quotation.",
 )
-
-col2.metric(
-    "Active Quotations Count",
-    f"{active_quotation_count:,.0f}",
-    help="Total number of active quotations."
+render_dod_metric(
+    col2, "Active Quotations Count", f"{active_quotation_count:,.0f}",
+    active_quotation_count,
+    prev_active_quotation_count if previous_snapshot_date is not None else None,
+    help_text="Total number of active quotations.",
 )
-
-col3.metric(
-    "Quotations Expiring in 7 Days",
-    f"{expiring_quotation_count:,.0f}",
-    help="Active quotations with a validity date within the next 7 days."
+render_dod_metric(
+    col3, "Quotations Expiring in 7 Days", f"{expiring_quotation_count:,.0f}",
+    expiring_quotation_count,
+    prev_expiring_quotation_count if previous_snapshot_date is not None else None,
+    help_text="Active quotations with a validity date within the next 7 days.",
 )
-
-col4.metric(
-    "Active Quotation Amount",
-    f"₱{active_quotation_amount:,.0f}",
-    help="Total untaxed amount of active quotations."
+render_dod_metric(
+    col4, "Active Quotation Amount", f"₱{active_quotation_amount:,.0f}",
+    active_quotation_amount,
+    prev_active_quotation_amount if previous_snapshot_date is not None else None,
+    prefix="₱",
+    help_text="Total untaxed amount of active quotations.",
 )
 
 
@@ -1118,43 +1470,43 @@ else:
 
 col1, col2, col3, col4 = st.columns(4, gap="small")
 
-col1.metric(
-    "Customers with Overdue AR",
-    f"{overdue_customers:,.0f}",
-    help="Unique customers with an outstanding overdue balance."
+render_dod_metric(
+    col1, "Customers with Overdue AR", f"{overdue_customers:,.0f}",
+    overdue_customers,
+    prev_overdue_customers if previous_snapshot_date is not None else None,
+    color_mode="inverse",
+    help_text="Unique customers with an outstanding overdue balance.",
+)
+render_dod_metric(
+    col2, "Overdue Invoices", f"{overdue_invoices:,.0f}",
+    overdue_invoices,
+    prev_overdue_invoices if previous_snapshot_date is not None else None,
+    color_mode="inverse",
+    help_text="Total number of invoices currently overdue.",
 )
 
-col2.metric(
-    "Overdue Invoices",
-    f"{overdue_invoices:,.0f}",
-    help="Total number of invoices currently overdue."
+overdue_ar_dod_value = (
+    overdue_ar - prev_overdue_ar
+    if previous_snapshot_date is not None else None
+)
+render_dod_metric(
+    col3,
+    "Overdue AR",
+    f"₱{overdue_ar:,.0f} ({overdue_ar_percentage:.1f}%)",
+    overdue_ar,
+    prev_overdue_ar if previous_snapshot_date is not None else None,
+    prefix="₱",
+    color_mode="inverse",
+    help_text="Percentage of total AR is shown beside the overdue balance.",
 )
 
-with col3:
-    st.markdown(
-        f"""
-        <div class="overdue-kpi">
-            <div class="overdue-kpi-label">Overdue AR</div>
-            <div class="overdue-kpi-value">
-                <span class="overdue-kpi-amount">
-                    ₱{overdue_ar:,.0f}
-                </span>
-                <span class="overdue-kpi-percentage">
-                    ({overdue_ar_percentage:.1f}%)
-                </span>
-            </div>
-            <div class="overdue-kpi-help">
-                Percentage of total AR
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-col4.metric(
-    "Avg Days Overdue AR",
-    f"{avg_days_overdue_ar:,.0f} days",
-    help="Weighted average days overdue across overdue invoices."
+render_dod_metric(
+    col4, "Avg Days Overdue AR", f"{avg_days_overdue_ar:,.0f} days",
+    avg_days_overdue_ar,
+    prev_avg_days_overdue if previous_snapshot_date is not None else None,
+    suffix=" days",
+    color_mode="inverse",
+    help_text="Weighted average days overdue across overdue invoices.",
 )
 
 
@@ -1208,22 +1560,25 @@ inactive_growth_opportunity_customers = (
 
 col1, col2 = st.columns(2, gap="small")
 
-col1.metric(
-    "Growth Opportunity Customers",
-    f"{growth_opportunity_customers:,.0f}",
-    help=(
+render_dod_metric(
+    col1, "Growth Opportunity Customers", f"{growth_opportunity_customers:,.0f}",
+    growth_opportunity_customers,
+    prev_growth_customers if previous_snapshot_date is not None else None,
+    help_text=(
         "Includes Developing High-Value, Developing Mid-Value, "
         "and High Value-First Time customers."
-    )
+    ),
 )
-
-col2.metric(
-    "Inactive Growth Opportunity Customers",
+render_dod_metric(
+    col2, "Inactive Growth Opportunity Customers",
     f"{inactive_growth_opportunity_customers:,.0f}",
-    help=(
+    inactive_growth_opportunity_customers,
+    prev_inactive_growth_customers if previous_snapshot_date is not None else None,
+    color_mode="inverse",
+    help_text=(
         "Growth opportunity customers with no purchase "
         "in the last 90 days."
-    )
+    ),
 )
 
 
